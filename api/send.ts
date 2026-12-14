@@ -13,7 +13,7 @@ export default async function handler(req: any, res: any) {
   try {
     const { data, error } = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
-      to: ['kirushanth.20233050@iit.ac.lk'], 
+      to: ['alex.morgan@example.com'], 
       subject: `New Message from ${name}`,
       html: `
         <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee;">

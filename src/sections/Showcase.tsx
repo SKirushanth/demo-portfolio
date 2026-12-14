@@ -1,3 +1,4 @@
+import { PROFILE } from '../data/content';
 import { Atom, FileCode2, Hexagon, Leaf, Database, Container, Zap, Waves, Triangle, Coffee, Code2, Activity, Sprout, Flame, Braces, Cloud } from 'lucide-react';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { observeSectionScroll } from '../hooks/observeSectionScroll';
@@ -17,7 +18,7 @@ const techLogos: LogoItem[] = [
   { title: 'Java', Icon: Coffee, color: '#ae4620' },
   { title: 'Python', Icon: Code2, color: '#326d98' },
   { title: 'GSAP', Icon: Activity, color: '#327c25' },
-  { title: 'MongoDB', Icon: Sprout, color: '#16784b' },
+  { title: 'Redis', Icon: Sprout, color: '#16784b' },
   { title: 'Firebase', Icon: Flame, color: '#aa4b08' },
   { title: 'REST APIs', Icon: Braces, color: '#7140a0' },
   { title: 'Cloud CI/CD', Icon: Cloud, color: '#3959a8' },
@@ -88,25 +89,25 @@ export default function Showcase({ children }: { children: ReactNode }) {
         <section className="pi light pi-showcase" ref={panel} aria-labelledby="pi-about-heading">
           <header className="pi-about-header">
             <p className="pi-eyebrow">&bull; About me</p>
-            <h2 id="pi-about-heading">Building scalable fullstack systems designed for <span>speed and cloud reliability</span></h2>
+            <h2 id="pi-about-heading">{PROFILE.about[0]} <span>{PROFILE.about[1]}</span></h2>
           </header>
           <div className="pi-bento">
             <article className="pi-photo">
               <div className="pi-image"><img src="/hero-center.svg" alt="" /></div>
               <span className="pi-label">Fullstack</span>
-              <div><strong>4+</strong><p>Production-ready applications engineered for modern web and cloud scale.</p></div>
+              <div><strong>4+</strong><p>{PROFILE.achievement}</p></div>
             </article>
             <article className="pi-quality">
               <div className="pi-image"><img src="/hero-2.svg" alt="" /></div>
               <div><span className="pi-label">System reliability</span><strong>99.9%</strong></div>
               <div>
-                <p>&ldquo;Engineering resilient architectures with clean code, low latency, and human-centric design.&rdquo;</p>
+                <p>&ldquo;{PROFILE.biography}&rdquo;</p>
               </div>
             </article>
             <div className="pi-stat-stack">
               <article className="pi-stat">
                 <span className="pi-label">Specializations</span><strong>MERN &amp; Spring</strong>
-                <p>Full-stack distributed services with robust REST APIs and reactive interfaces.</p>
+                <p>{PROFILE.focus}</p>
                 <ul><li>MERN</li><li>Spring Boot</li></ul>
               </article>
               <article className="pi-stat">

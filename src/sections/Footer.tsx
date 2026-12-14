@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="foot-top rv">
         <div>
           <a className="logo" href="#top"><i aria-hidden="true" />{PROFILE.name}</a>
-          <p className="tag">Engineering high-performance digital solutions with a focus on clean code and intuitive user experiences.</p>
+          <p className="tag">{PROFILE.tagline}</p>
           <div className="foot-socials">
             <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
               <Github size={20} aria-hidden="true" />

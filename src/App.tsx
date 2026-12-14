@@ -36,7 +36,7 @@ export default function App() {
     const dialogObserver = new MutationObserver(syncScroll);
     if (app) dialogObserver.observe(app, { attributes: true, attributeFilter: ['inert'] });
 
-    document.title = `${PROFILE.name} · Software Engineer`;
+    document.title = `${PROFILE.name} · ${PROFILE.title}`;
 
     return () => {
       document.title = previousTitle;

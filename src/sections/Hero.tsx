@@ -4,7 +4,7 @@ import type { CSSVars } from '../types';
 
 const d = (n: number): CSSVars => ({ '--d': n });
 
-const headline = ['Problem solver,', 'software engineer'];
+const headline = PROFILE.headline;
 const headingText = headline.join(' ');
 
 export default function Hero() {

@@ -42,9 +42,9 @@
 
 .fm .rv {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 600ms ease-out, transform 750ms var(--ease);
-  transition-delay: calc(var(--d, 0) * 80ms);
+  transform: translateY(14px);
+  transition: opacity 480ms ease-out, transform 620ms var(--ease);
+  transition-delay: calc(var(--d, 0) * 50ms);
 }
 
 .fm .rv.in {
@@ -179,7 +179,7 @@
   padding: 10px clamp(16px, 3vw, 48px);
   border: 1px solid transparent;
   border-radius: 32px;
-  transition: max-width .35s ease, background .25s, border-color .25s;
+  transition: max-width .42s var(--ease), background-color .28s, border-color .28s, box-shadow .28s, color .2s;
 }
 
 .fm .nav[data-compact="true"], .fm .nav:has([data-open="true"]) {
@@ -242,6 +242,26 @@
   color: #fff;
 }
 
+@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
+  .fm .nav ul a {
+    position: relative;
+    transition: color .2s ease;
+  }
+  .fm .nav ul a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .24s var(--ease);
+  }
+  .fm .nav ul a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+}
+
 .fm .nav .pill {
   padding: 0.65rem 1.25rem;
   font-size: 0.88rem;
@@ -284,8 +304,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .fm .headline-line > span {
-    animation: type-letter 1ms step-end backwards;
-    animation-delay: calc(var(--d) * 55ms);
+    animation: type-letter 360ms ease-out backwards;
+    animation-delay: calc(var(--d) * 22ms);
   }
 }
 
@@ -870,6 +890,8 @@
     animation-duration: 0.001s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001s !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
   }
   .fm .burst {
     background-image: url('/filament-still.svg');

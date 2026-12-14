@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2127 >>
+stream
+BT /F1 11 Tf 48 751 Td (AM / DEMONSTRATION CV) Tj ET
+BT /F1 28 Tf 48 732 Td (Alex Morgan) Tj ET
+BT /F1 14 Tf 48 690 Td (Software Engineer and Creative Developer) Tj ET
+BT /F1 10 Tf 48 668 Td (Portland, OR  |  alex.morgan@example.com  |  +1 202 555 0148)        Tj ET
+BT /F1 14 Tf 48 644 Td (Profile) Tj ET
+BT /F1 11 Tf 48 622 Td (I pair software engineering with creative development to make everyday tools) Tj ET
+BT /F1 11 Tf 48 603 Td (feel intuitive. My work spans accessible interfaces, APIs and interactive motion.) Tj ET
+BT /F1 14 Tf 48 578 Td (Experience) Tj ET
+BT /F1 12 Tf 48 556 Td (Software Engineer  /  Alder Frame Studio  /  2023 - Present) Tj ET
+BT /F1 11 Tf 48 536 Td (Built review workflows and accessible interfaces for independent product teams.) Tj ET
+BT /F1 12 Tf 48 517 Td (Creative Developer  /  Juniper Circuit Lab  /  2021 - 2023) Tj ET
+BT /F1 11 Tf 48 497 Td (Prototyped interactive web experiences and reusable motion patterns.) Tj ET
+BT /F1 14 Tf 48 472 Td (Selected work) Tj ET
+BT /F1 11 Tf 48 450 Td (North Desk - Shared release plans, review queues and team milestones.) Tj ET
+BT /F1 11 Tf 48 431 Td (Mosaic Log - A visual notebook for sketches and daily observations.) Tj ET
+BT /F1 11 Tf 48 412 Td (The Reference Room - A study archive for reading lists and research notes.) Tj ET
+BT /F1 11 Tf 48 393 Td (Parkline Studio Guide - A directory of independent production spaces.) Tj ET
+BT /F1 14 Tf 48 368 Td (Education) Tj ET
+BT /F1 11 Tf 48 346 Td (BSc in Computer Science  /  Westmere Institute of Technology  /  2017 - 2021) Tj ET
+BT /F1 14 Tf 48 321 Td (Skills) Tj ET
+BT /F1 11 Tf 48 299 Td (React, TypeScript, Node.js, Spring Boot, PostgreSQL, Docker, FastAPI,) Tj ET
+BT /F1 11 Tf 48 280 Td (Tailwind CSS, GSAP and Redis.) Tj ET
+BT /F1 14 Tf 48 255 Td (Achievements and certifications) Tj ET
+BT /F1 11 Tf 48 233 Td (Delivered four interactive applications for independent teams.) Tj ET
+BT /F1 11 Tf 48 214 Td (Accessible Web Interfaces Certificate  /  Westmere Extension  /  2023) Tj ET
+BT /F1 10 Tf 48 195 Td (Fictional qualifications and employment for this commercial portfolio demo.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (Alex Morgan - Demonstration CV) /Author (Alex Morgan) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+0000002489 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+2572
+%%EOF
