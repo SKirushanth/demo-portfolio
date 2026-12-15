@@ -12,10 +12,8 @@ export const PROFILE = {
   linkedin: 'https://example.com/#alex-morgan-linkedin',
   github: 'https://example.com/#alex-morgan-github',
   instagram: 'https://example.com/#alex-morgan-instagram',
-  about: ['Building expressive digital tools designed for', 'people and everyday work'],
-  achievement: 'Four interactive applications built for small teams and independent studios.',
-  biography: 'I pair software engineering with creative development to make everyday tools feel intuitive.',
-  focus: 'Interactive web applications with clear APIs and accessible user interfaces.',
+  about: ['Building scalable fullstack systems designed for', 'speed and cloud reliability.'],
+  biography: 'I build responsive interfaces and distributed services with the MERN stack and Spring Boot, from REST APIs to cloud deployment.',
   tagline: 'Building thoughtful digital products with a focus on creative development and accessible user experiences.',
 };
 

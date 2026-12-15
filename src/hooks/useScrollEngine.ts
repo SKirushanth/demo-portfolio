@@ -4,8 +4,8 @@ import { observeSectionScroll } from './observeSectionScroll';
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const DARK = { bg: [5, 5, 8], fg: [255, 255, 255] };
-const ACCENT = { bg: [9, 11, 20], fg: [255, 255, 255] };
+const DARK = { bg: [5, 5, 8] };
+const ACCENT = { bg: [9, 11, 20] };
 const mix = (a: number[], b: number[], t: number) => a.map((v, i) => Math.round(lerp(v, b[i], t)));
 
 export function useScrollEngine(root: RefObject<HTMLDivElement | null>) {
@@ -15,9 +15,11 @@ export function useScrollEngine(root: RefObject<HTMLDivElement | null>) {
     const light = el.querySelector<HTMLElement>('.light');
     if (!light) return;
     let previous = -1;
+    let background = '';
 
-    const update = () => {
-      const vh = window.innerHeight;
+    let vh = 0;
+    const update = (remeasure: boolean) => {
+      if (remeasure) vh = window.innerHeight;
 
       // Smooth flowing background transition through about/showcase section
       const lr = light.getBoundingClientRect();
@@ -26,8 +28,11 @@ export function useScrollEngine(root: RefObject<HTMLDivElement | null>) {
       const t = tin * (1 - tout);
       if (t === previous) return;
       previous = t;
-      el.style.setProperty('--bg', `rgb(${mix(DARK.bg, ACCENT.bg, t)})`);
-      el.style.setProperty('--fg', `rgb(${DARK.fg})`);
+      const next = `rgb(${mix(DARK.bg, ACCENT.bg, t)})`;
+      if (next !== background) {
+        el.style.setProperty('--bg', next);
+        background = next;
+      }
       el.style.setProperty('--muted', `rgba(255,255,255,${lerp(0.55, 0.65, t)})`);
       el.style.setProperty('--line', `rgba(255,255,255,${lerp(0.12, 0.16, t)})`);
     };

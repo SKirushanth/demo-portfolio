@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { useState, useRef, useLayoutEffect } from 'react';
+import { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import type { FormEvent } from 'react';
 import { PROFILE } from '../data/content';
 import type { CSSVars } from '../types';
@@ -17,6 +17,12 @@ const Icon = {
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
+  const [draft, setDraft] = useState('');
+  useEffect(() => {
+    if (status !== 'success') return;
+    const timer = window.setTimeout(() => setStatus('idle'), 5000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
   const section = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -38,6 +44,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'sending') return;
     const form = e.currentTarget;
     setStatus('sending');
     const body = Object.fromEntries(new FormData(form));
@@ -47,13 +54,15 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      if (res.ok) {
-        setStatus('success');
-        form.reset();
-        setTimeout(() => setStatus('idle'), 5000);
-      } else setStatus('error');
-    } catch (err) {
-      console.error('Submission error:', err);
+      const result = await res.json();
+      if (!res.ok || result.success !== true || !result.id) throw new Error();
+      setStatus('success');
+      setDraft('');
+      form.reset();
+    } catch {
+      const subject = encodeURIComponent(`Portfolio message from ${body.name}`);
+      const text = encodeURIComponent(`Name: ${body.name}\nEmail: ${body.email}\n\n${body.message}`);
+      setDraft(`mailto:${PROFILE.email}?subject=${subject}&body=${text}`);
       setStatus('error');
     }
   };
@@ -77,16 +86,16 @@ export default function Contact() {
 
         <form className="cform" onSubmit={handleSubmit}>
           <div className="two">
-            <label>Name<input name="name" type="text" required placeholder="Your Name" /></label>
-            <label>Email<input name="email" type="email" required placeholder="Email" /></label>
+            <label>Name<input name="name" maxLength={120} type="text" readOnly={status === 'sending'} required placeholder="Your Name" /></label>
+            <label>Email<input name="email" maxLength={254} type="email" readOnly={status === 'sending'} required placeholder="Email" /></label>
           </div>
-          <label>Message<textarea name="message" rows={4} required placeholder="Tell me about your project..." /></label>
+          <label>Message<textarea name="message" rows={4} readOnly={status === 'sending'} required placeholder="Tell me about your project..." /></label>
           <button type="submit" className="pill white send" disabled={status === 'sending'}>
             {status === 'sending' ? 'SENDING...' : <>SEND MESSAGE <span className="arr">→</span></>}
           </button>
           <p className={`status ${status}`} role="status">
             {status === 'success' && 'Message sent successfully!'}
-            {status === 'error' && 'Something went wrong. Please try again or email me directly.'}
+            {status === 'error' && <>Unable to send. Try again or <a style={{ textDecoration: 'underline' }} href={draft}>open a draft in your email app</a>.</>}
           </p>
         </form>
       </div>

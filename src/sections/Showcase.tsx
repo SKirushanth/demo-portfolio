@@ -1,5 +1,5 @@
 import { PROFILE } from '../data/content';
-import { Atom, FileCode2, Hexagon, Leaf, Database, Container, Zap, Waves, Triangle, Coffee, Code2, Activity, Sprout, Flame, Braces, Cloud } from 'lucide-react';
+import { AppWindow, CodeXml, Layers, Atom, FileCode2, Hexagon, Leaf, Database, Container, Zap, Waves, Triangle, Coffee, Code2, Activity, Sprout, Flame, Braces, Cloud } from 'lucide-react';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { observeSectionScroll } from '../hooks/observeSectionScroll';
 import LogoLoop, { type LogoItem } from '../components/LogoLoop';
@@ -57,27 +57,44 @@ export default function Showcase({ children }: { children: ReactNode }) {
     const track = sequence.current;
     const about = panel.current;
     if (!track || !about) return;
+    const entrance = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      about.classList.add('is-visible');
+      entrance.disconnect();
+    });
+    entrance.observe(about);
+    const stack = about.querySelector<HTMLElement>('.pi-stack')!;
     const motion = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
     let stop: (() => void) | undefined;
     const configure = () => {
       stop?.();
       if (!motion.matches) {
-        about.style.removeProperty('--remaining');
+        stack.style.removeProperty('--remaining');
         about.style.removeProperty('--pin-top');
         return;
       }
-      stop = observeSectionScroll(track, () => {
-        const pinTop = Math.min(0, window.innerHeight - about.offsetHeight);
-        const runway = parseFloat(getComputedStyle(track).getPropertyValue('--runway'));
+      let pinTop = 0;
+      let runway = 1;
+      let previous = -1;
+      stop = observeSectionScroll(track, remeasure => {
+        if (remeasure) {
+          pinTop = Math.min(0, window.innerHeight - about.offsetHeight);
+          runway = parseFloat(getComputedStyle(track).getPropertyValue('--runway'));
+          if (about.style.getPropertyValue('--pin-top') !== pinTop + 'px') {
+            about.style.setProperty('--pin-top', pinTop + 'px');
+          }
+        }
         const progress = Math.min(1, Math.max(0, (pinTop - track.getBoundingClientRect().top) / runway));
-        about.style.setProperty('--pin-top', pinTop + 'px');
-        about.style.setProperty('--remaining', String((1 - progress) ** 3));
+        if (progress === previous) return;
+        previous = progress;
+        stack.style.setProperty('--remaining', String((1 - progress) ** 3));
       }, about);
     };
     configure();
     motion.addEventListener('change', configure);
     return () => {
       stop?.();
+      entrance.disconnect();
       motion.removeEventListener('change', configure);
     };
   }, []);
@@ -87,34 +104,23 @@ export default function Showcase({ children }: { children: ReactNode }) {
       <div className="pi"><TechnologyMarquee /></div>
       <div className="about-sequence" ref={sequence} id="about">
         <section className="pi light pi-showcase" ref={panel} aria-labelledby="pi-about-heading">
-          <header className="pi-about-header">
-            <p className="pi-eyebrow">&bull; About me</p>
-            <h2 id="pi-about-heading">{PROFILE.about[0]} <span>{PROFILE.about[1]}</span></h2>
-          </header>
-          <div className="pi-bento">
-            <article className="pi-photo">
-              <div className="pi-image"><img src="/hero-center.svg" alt="" /></div>
-              <span className="pi-label">Fullstack</span>
-              <div><strong>4+</strong><p>{PROFILE.achievement}</p></div>
-            </article>
-            <article className="pi-quality">
-              <div className="pi-image"><img src="/hero-2.svg" alt="" /></div>
-              <div><span className="pi-label">System reliability</span><strong>99.9%</strong></div>
-              <div>
-                <p>&ldquo;{PROFILE.biography}&rdquo;</p>
-              </div>
-            </article>
-            <div className="pi-stat-stack">
-              <article className="pi-stat">
-                <span className="pi-label">Specializations</span><strong>MERN &amp; Spring</strong>
-                <p>{PROFILE.focus}</p>
-                <ul><li>MERN</li><li>Spring Boot</li></ul>
-              </article>
-              <article className="pi-stat">
-                <span className="pi-label">Technologies</span><strong>10+ Tools</strong>
-                <ul><li>Docker</li><li>PostgreSQL</li><li>TypeScript</li></ul>
-              </article>
+          <div className="pi-layout">
+            <header className="pi-about-header">
+              <p className="pi-eyebrow pi-rise">About me</p>
+              <h2 className="pi-rise" id="pi-about-heading">{PROFILE.about[0]} <em>{PROFILE.about[1]}</em></h2>
+              <p className="pi-intro pi-rise">{PROFILE.biography}</p>
+            </header>
+            <div className="pi-stack pi-rise" aria-hidden="true">
+              <div className="pi-orbit" />
+              <div className="pi-layer pi-base" />
+              <div className="pi-layer pi-core" />
+              <div className="pi-layer pi-ice"><CodeXml /></div>
             </div>
+            <dl className="pi-metrics pi-rise">
+              <div><dt><AppWindow aria-hidden="true" />Production-ready apps</dt><dd>4+</dd></div>
+              <div><dt><Activity aria-hidden="true" />System reliability</dt><dd>99.9%</dd></div>
+              <div><dt><Layers aria-hidden="true" />Technologies</dt><dd>10+</dd></div>
+            </dl>
           </div>
         </section>
         <div className="about-next-sheet">{children}</div>

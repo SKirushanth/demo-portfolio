@@ -257,3 +257,10 @@
     transition: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-card[data-active="true"],
+  .gallery-card[data-active="true"] .gallery-card-artwork {
+    will-change: transform;
+  }
+}

@@ -1,6 +1,6 @@
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { MouseEvent, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { PROFILE } from '../data/content';
@@ -68,7 +68,7 @@ function ProjectDialog({ project, trigger, onClose }: { project: Project; trigge
       <motion.div layoutRoot className="fixed inset-0 z-50 grid place-items-center p-4 pointer-events-none">
         <motion.div ref={card} role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title"
           layoutId={reduceMotion ? undefined : `card-container-${project.id}`} transition={cardSpring}
-          className="pointer-events-auto relative w-full max-w-xl overflow-hidden rounded-3xl bg-[#0A0A0A] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.9)] text-white"
+          className="motion-safe:will-change-transform pointer-events-auto relative w-full max-w-xl overflow-hidden rounded-3xl bg-[#0A0A0A] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.9)] text-white"
           style={{ borderRadius: 24 }}>
           <button ref={closeButton} type="button" onClick={onClose} aria-label="Close project details"
             className="absolute top-6 right-6 z-10 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
@@ -78,7 +78,7 @@ function ProjectDialog({ project, trigger, onClose }: { project: Project; trigge
           <motion.div layoutScroll className="gallery-detail-scroll" tabIndex={0} role="region" aria-labelledby="gallery-detail-title">
             <motion.img src={project.image} alt="" width={1200} height={750}
               layoutId={reduceMotion ? undefined : `card-art-${project.id}`} transition={cardSpring}
-              className="block h-auto w-full" />
+              className="motion-safe:will-change-transform block h-auto w-full" />
             <motion.div className="grid gap-3 border-t border-white/15 p-5 text-sm text-white/80 sm:p-6"
               initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
@@ -112,7 +112,7 @@ export default function Portfolio() {
   const reduceMotion = useReducedMotion();
   const closeProject = useCallback(() => setActiveProject(null), []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const host = section.current!;
     const frame = host.querySelector<HTMLElement>('.gallery-frame')!;
     const cards = Array.from(frame.querySelectorAll<HTMLElement>('.gallery-plane'));
@@ -120,17 +120,28 @@ export default function Portfolio() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let previousIndex = -1;
 
-    function paint() {
-      const view = frame.clientHeight;
+    let travel = 1;
+    let spacing = 0;
+    let exitDistance = 1;
+    let previousExit = -1;
+    const previous = cards.map(() => ({ opacity: '', transform: '', visibility: '' }));
+
+    function paint(remeasure: boolean) {
+      if (remeasure) {
+        const view = frame.clientHeight;
+        travel = Math.max(1, host.offsetHeight - view);
+        exitDistance = Math.max(1, view * 0.35);
+        spacing = Math.min(view * .68, cards[0].offsetHeight + view * .15);
+      }
       const last = cards.length - 1;
-      const travel = Math.max(1, host.offsetHeight - view);
       const scrolled = -host.getBoundingClientRect().top;
       const position = Math.min(1, Math.max(0, scrolled / travel)) * last;
-      const exitDistance = Math.max(1, view * 0.35);
       const exitProgress = Math.min(1, Math.max(0, 1 - (travel - scrolled) / exitDistance));
-      const height = cards[0].offsetHeight;
-      const spacing = Math.min(view * .68, height + view * .15);
-      exit.style.opacity = String(reduced.matches ? 1 : exitProgress);
+      const fade = reduced.matches ? 1 : exitProgress;
+      if (fade !== previousExit) {
+        exit.style.opacity = String(fade);
+        previousExit = fade;
+      }
 
       cards.forEach((card, index) => {
         const distance = (index - position) * spacing;
@@ -139,10 +150,16 @@ export default function Portfolio() {
         
         // Smooth depth transitions for scale and opacity
         const cardOpacity = reduced.matches ? 1 : Math.max(0, 1 - Math.pow(diff / 1.45, 1.8));
+        const state = previous[index];
+        const opacity = cardOpacity.toFixed(3);
+        const visibility = opacity === '0.000' ? 'hidden' : 'visible';
+        if (state.visibility !== visibility) card.style.visibility = state.visibility = visibility;
+        if (state.opacity !== opacity) card.style.opacity = state.opacity = opacity;
+        if (visibility === 'hidden') return;
         const cardScale = reduced.matches ? 1 : Math.max(0.86, 1 - diff * 0.08);
 
-        card.style.transform = `translate(-50%, -50%) translateY(${distance}px) perspective(2200px) translateZ(${-45 * depth}px) rotateX(${20 * depth}deg) scale(${cardScale})`;
-        card.style.opacity = cardOpacity.toFixed(3);
+        const transform = `translate(-50%, -50%) translateY(${distance}px) perspective(2200px) translateZ(${-45 * depth}px) rotateX(${20 * depth}deg) scale(${cardScale})`;
+        if (state.transform !== transform) card.style.transform = state.transform = transform;
       });
 
       const clampedIndex = Math.round(position);
@@ -158,12 +175,13 @@ export default function Portfolio() {
     entrance.observe(frame);
 
     const stopScroll = observeSectionScroll(host, paint, frame, cards[0]);
-    reduced.addEventListener('change', paint);
+    const repaint = () => paint(true);
+    reduced.addEventListener('change', repaint);
 
     return () => {
       stopScroll();
       entrance.disconnect();
-      reduced.removeEventListener('change', paint);
+      reduced.removeEventListener('change', repaint);
     };
   }, []);
 
@@ -175,7 +193,7 @@ export default function Portfolio() {
   }
 
   return (
-    <LayoutGroup>
+    <>
       <section id="work" className="project-gallery" ref={section} style={{ height: `${projects.length * 100}svh` }} aria-labelledby="gallery-heading">
         <div className="gallery-frame">
           <div className="gallery-aura" aria-hidden="true" />
@@ -197,11 +215,11 @@ export default function Portfolio() {
             {projects.map(item => (
               <article className="gallery-item" key={item.id}>
                 <div className="gallery-plane">
-                  <motion.div className="gallery-card" style={{ borderRadius: 20 }}
-                    layoutId={reduceMotion ? undefined : `card-container-${item.id}`} transition={cardSpring}>
+                  <motion.div className="gallery-card" data-active={item.id === currentProject.id} style={{ borderRadius: 20 }}
+                    layoutDependency={activeProject?.id === item.id} layoutId={reduceMotion ? undefined : `card-container-${item.id}`} transition={cardSpring}>
                     <motion.img src={item.image} alt="" width={1200} height={750}
                       className="gallery-card-artwork"
-                      layoutId={reduceMotion ? undefined : `card-art-${item.id}`} transition={cardSpring} />
+                      layoutDependency={activeProject?.id === item.id} layoutId={reduceMotion ? undefined : `card-art-${item.id}`} transition={cardSpring} />
                     {item.id === currentProject.id && (
                       <button type="button" className="gallery-card-trigger" aria-haspopup="dialog"
                         aria-label={`View ${item.title} project`} onClick={openProject} />
@@ -221,6 +239,6 @@ export default function Portfolio() {
         </AnimatePresence>,
         document.body,
       )}
-    </LayoutGroup>
+    </>
   );
 }
