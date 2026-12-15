@@ -14,6 +14,8 @@ From this directory, run `npm ci` and `npm run dev`. Run `npm run build` for the
 
 ## Contact form
 
+Demo mode is the default. A valid submission clears the form and shows "Demo message sent!" without contacting the API. To enable delivery after configuring Resend, set `VITE_CONTACT_MODE=live` in `.env.local` or your Vercel environment, then restart dev or rebuild and redeploy.
+
 The form and server use `PROFILE.email` for the recipient. Replace `alex.morgan@example.com` with a real inbox before going live.
 
 Verify your sending domain in Resend and create a sending API key. Add these server-only values to an untracked `.env.local` beside `vite.config.ts` and restart Vite (dev or preview).

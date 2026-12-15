@@ -4,6 +4,8 @@ import type { FormEvent } from 'react';
 import { PROFILE } from '../data/content';
 import type { CSSVars } from '../types';
 
+const demoMode = import.meta.env.VITE_CONTACT_MODE !== 'live';
+
 type Status = 'idle' | 'sending' | 'success' | 'error';
 const d = (n: number): CSSVars => ({ '--d': n });
 
@@ -46,6 +48,11 @@ export default function Contact() {
     e.preventDefault();
     if (status === 'sending') return;
     const form = e.currentTarget;
+    if (demoMode) {
+      form.reset();
+      setStatus('success');
+      return;
+    }
     setStatus('sending');
     const body = Object.fromEntries(new FormData(form));
     try {
@@ -94,7 +101,7 @@ export default function Contact() {
             {status === 'sending' ? 'SENDING...' : <>SEND MESSAGE <span className="arr">→</span></>}
           </button>
           <p className={`status ${status}`} role="status">
-            {status === 'success' && 'Message sent successfully!'}
+            {status === 'success' && (demoMode ? 'Demo message sent!' : 'Message sent successfully!')}
             {status === 'error' && <>Unable to send. Try again or <a style={{ textDecoration: 'underline' }} href={draft}>open a draft in your email app</a>.</>}
           </p>
         </form>
